@@ -1,0 +1,21 @@
+{
+  "name": "Figma MCP Custom",
+  "id": "figma-mcp-custom-bridge",
+  "enablePrivatePluginApi": true,
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "ui": "dist/index.html",
+  "permissions": [],
+  "networkAccess": {
+    "allowedDomains": [
+      "ws://localhost:1995",
+      "http://localhost:1995",
+      "ws://127.0.0.1:1995",
+      "http://127.0.0.1:1995"
+    ],
+    "reasoning": "Connects to local MCP server via WebSocket to stream Figma document data to AI tools"
+  },
+  "documentAccess": "dynamic-page",
+  "editorType": ["figma", "dev", "figjam"],
+  "capabilities": ["inspect"]
+}

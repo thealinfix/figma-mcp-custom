@@ -1,0 +1,26 @@
+{
+  "private": true,
+  "workspaces": [
+    "server",
+    "plugin"
+  ],
+  "engines": {
+    "node": "22.x"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
+    "prettier": "3.9.6"
+  },
+  "scripts": {
+    "prepare": "husky",
+    "format": "prettier --write --ignore-unknown .",
+    "format:check": "prettier --check --ignore-unknown .",
+    "build": "npm run build --workspaces",
+    "test": "npm run build --workspace server && node --test server/src/rest/rest.test.mjs server/src/integration.test.mjs",
+    "check": "npm run build --workspace server && npm run typecheck --workspace plugin && npm run build --workspace plugin && npm run format:check"
+  },
+  "lint-staged": {
+    "**/*": "prettier --write --ignore-unknown"
+  }
+}
